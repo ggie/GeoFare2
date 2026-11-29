@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoFare — Road-Distance Fare & Public Safety Management System</title>
+<link rel="icon" type="image/svg+xml" data-geofare-theme-icon href="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-icon-light.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-icon-dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-app-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeoFare">
+<meta name="theme-color" content="#D4621A">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22GeoFare%22%2C%22short_name%22%3A%22GeoFare%22%2C%22description%22%3A%22Road-Distance%20Fare%20and%20Public%20Safety%20Management%20System%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1f33%22%2C%22theme_color%22%3A%22%230b4f82%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fydizkrfjxkzxfxtelncb.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2FGeofare%2520logo%2Fgeofare-app-icon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="assets/css/legacy.css">
+<link rel="stylesheet" href="assets/css/design-system.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="assets/js/01-geofare-rating-final-init.js"></script>
+
+
+
+
+
+
+
+
+</head>
+<body>
+<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()" title="Open navigation menu" aria-label="Open navigation menu" aria-expanded="false" type="button">☰</button>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand"><img class="auth-geofare-logo" src="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-light.svg" data-logo-light="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-light.svg" data-logo-dark="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-dark%20(1).svg" alt="GeoFare logo"></div>
+    <div class="auth-kicker">MANOLO FORTICH · BUKIDNON</div>
+    <h1 id="auth-title">Sign in to GeoFare</h1>
+    <p class="auth-sub">GIS-based habal-habal fare computation, fare management, and public safety/accountability.</p>
+    <div id="auth-alert" class="auth-alert" role="alert"></div>
+    <form id="login-form">
+      <div class="form-group"><label class="form-label" for="login-identifier">Email Address</label><input class="form-input" id="login-identifier" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" required><div class="form-hint">Enter your GeoFare account email address.</div></div>
+      <div class="form-group password-field login-password-group"><label class="form-label" for="login-password">Password</label><div class="password-input-wrap"><input class="form-input" id="login-password" type="password" required autocomplete="current-password"><button class="password-toggle" type="button" data-password-target="login-password" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div><div class="forgot-password-row"><button class="forgot-password-link" id="forgot-password-btn" type="button">Forgot password?</button></div></div>
+      <button class="btn btn-primary auth-submit" type="submit">Sign in</button>
+    </form>
+    <form id="signup-form" style="display:none">
+      <div class="form-group"><label class="form-label" for="signup-name">Full Name</label><input class="form-input" id="signup-name" required maxlength="120"></div>
+      <div class="form-group"><label class="form-label" for="signup-identifier">Email Address</label><input class="form-input" id="signup-identifier" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><div class="form-hint">Use an email address for account confirmation and password recovery.</div></div>
+      <div class="form-group password-field"><label class="form-label" for="signup-password">Password</label><div class="password-input-wrap"><input class="form-input" id="signup-password" type="password" minlength="8" required><button class="password-toggle" type="button" data-password-target="signup-password" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div></div>
+      <div class="form-group password-field"><label class="form-label" for="signup-confirm">Confirm Password</label><div class="password-input-wrap"><input class="form-input" id="signup-confirm" type="password" minlength="8" required><button class="password-toggle" type="button" data-password-target="signup-confirm" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div></div>
+      <div class="form-group commuter-only-signup"><label class="form-label" for="signup-contact">Contact Number</label><input class="form-input" id="signup-contact" maxlength="30"></div>
+      <div class="form-group commuter-only-signup"><label class="form-label" for="signup-address">Address / Barangay</label><input class="form-input" id="signup-address" maxlength="180"></div>
+      <div class="form-group"><label class="form-label" for="signup-role">Account Type</label><select class="form-select" id="signup-role"><option value="commuter">Commuter</option><option value="rider">Habal-Habal Rider</option></select></div>
+      <div id="rider-fields" style="display:none">
+        <div class="form-group"><label class="form-label" for="signup-group-select">Ally / Group / Association</label><select class="form-select" id="signup-group-select" size="1" aria-describedby="signup-group-help"><option value="">Choose an existing association</option><option value="__manual__">Other / Enter manually</option></select><div class="form-hint" id="signup-group-help">Select your existing association. If it is not listed, choose “Other / Enter manually”.</div><input class="form-input" id="signup-group" maxlength="180" placeholder="Type your association name" style="display:none;margin-top:8px" aria-label="Enter association name manually"></div>
+        <div class="form-group"><label class="form-label" for="signup-permit">Registered Business Permit No.</label><input class="form-input" id="signup-permit" maxlength="80"></div>
+        <div class="form-group"><label class="form-label" for="signup-plate">Plate Number</label><input class="form-input" id="signup-plate" maxlength="30"></div>
+      </div>
+      <div class="form-group gf-consent"><label class="gf-check"><input type="checkbox" id="signup-privacy" required><span>I have read the <button type="button" class="gf-linkbtn" id="signup-privacy-link">Data Privacy Notice</button> and consent to GeoFare processing my information for fare, verification, reporting and safety services (RA 10173).</span></label></div>
+<button class="btn btn-primary auth-submit" type="submit">Create account</button>
+    </form>
+    <form id="password-reset-form" style="display:none">
+      <div class="form-group"><label class="form-label" for="reset-email">Registered Email Address</label><input class="form-input" id="reset-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="form-hint" style="margin-bottom:12px">Password recovery uses email because GeoFare authentication is handled through Supabase Email Auth. Mobile-number logins do not receive SMS reset codes.</div>
+      <button class="btn btn-primary auth-submit" id="send-reset-link" type="button">Send Password Reset Email</button>
+      <button class="btn btn-secondary auth-submit" id="password-reset-back" type="button">Back to Sign in</button>
+    </form>
+    <div class="auth-switch"><span id="auth-switch-text">Need an account?</span> <button id="auth-switch" type="button">Sign up</button></div>
+    <div class="demo-note" id="demo-note"></div>
+    <div class="auth-credit">Northern Bukidnon State College · Institute for Computer Studies<br>Researchers: Auggie John Fred G. Manginsay · Rian S. Cat-awan · Weniel A. Raña</div>
+  </div>
+</div>
+
+<div class="app" id="app" style="display:none">
+  
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-lockup">
+        <img class="geofare-logo" src="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-light.svg" data-light-logo="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-light.svg" data-dark-logo="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-logo-horizontal-dark%20(1).svg" alt="GeoFare logo"><img class="geofare-mark-logo" src="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-mark-light.svg" data-light-logo="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-mark-light.svg" data-dark-logo="https://ydizkrfjxkzxfxtelncb.supabase.co/storage/v1/object/public/Geofare%20logo/geofare-mark-dark.svg" alt="GeoFare">
+        <div class="logo-sub">Manolo Fortich • Habal-Habal</div>
+      </div>
+      <button class="collapse-toggle" id="sidebar-collapse-btn" title="Collapse sidebar" type="button">⟨</button>
+    </div>
+    
+<nav class="nav-links" id="role-nav" aria-label="Primary navigation"></nav>
+
+    <div class="nav-footer" id="nav-footer">
+      Based on Joint Resolution No.1 s. 2026<br>
+      Sangguniang Bayan–Habal-Habal Associations–MFRTA-CADO<br>
+      <span style="color:var(--accent);font-weight:600">Manolo Fortich, Bukidnon</span>
+    </div>
+  </aside>
+
+  <main class="main">
+<div class="topbar" id="topbar">
+  <div class="topbar-title">
+    <span class="eyebrow"><span>GEOSPATIAL</span><span>TRANSPORTATION</span><span>SYSTEM</span></span>
+    <strong id="role-heading">GeoFare</strong>
+  </div>
+  <div class="topbar-actions">
+    <span class="dev-badge" id="mode-badge">DEVELOPMENT MODE</span>
+    <button class="icon-btn theme-icon-btn" id="theme-toggle" title="Toggle dark / light mode" type="button" aria-label="Switch to dark mode"><svg class="theme-svg theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.6 8.6 0 1 0 20.4 15.2Z"/></svg><svg class="theme-svg theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button class="icon-btn profile-icon-btn" id="profile-btn" title="Open profile" aria-label="Open profile"><svg class="profile-person-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" fill="currentColor"/></svg></button>
+    <button class="btn btn-secondary btn-sm" id="logout-btn">Log out</button>
+  </div>
+</div>
+
+    <div class="panel active" id="panel-map">
+      <div class="map-wrapper">
+        <div id="map"></div>
+
+        <div id="mobile-fare-float">
+          <div class="mff-rows">
+            <div class="mff-row">
+              <span class="mff-label">📏 Distance</span>
+              <strong class="mff-val" id="mff-dist">—</strong>
+            </div>
+            <div class="mff-divider"></div>
+            <div class="mff-row">
+              <span class="mff-label">Regular Fare</span>
+              <strong class="mff-val accent" id="mff-reg">—</strong>
+            </div>
+            <div class="mff-row">
+              <span class="mff-label">Discounted <small>(PWD · SP · Senior)</small></span>
+              <strong class="mff-val green" id="mff-disc">—</strong>
+            </div>
+          </div>
+          <button class="mff-close" onclick="clearAll()" title="Reset">✕</button>
+        </div>
+
+      </div>
+      <div class="map-sidebar" id="map-sidebar">
+        <div class="map-ctrl-head">
+          <div class="map-ctrl-title">📍 Set Route</div>
+          <div class="map-ctrl-sub">Tap on map • Distance via actual roads</div>
+          <div class="loading-line" id="loading-line"></div>
+        </div>
+        <div class="map-ctrl-body">
+          
+          <div class="map-mode-btns">
+            <button class="map-mode-btn active-mode" id="mode-pickup" onclick="setMode('pickup')">🟢 Pickup</button>
+            <button class="map-mode-btn" id="mode-dropoff" onclick="setMode('dropoff')">🔴 Drop-off</button>
+            <button class="map-mode-btn live-mode-btn" id="mode-live" onclick="setMode('live')">📡 Live Monitor</button>
+          </div>
+          <div class="live-monitor-card" id="live-monitor-card">
+            <div class="live-monitor-icon">📡</div>
+            <div class="live-monitor-copy"><strong>Live GPS Fare Tracking</strong><span>Track your movement and calculate the running fare without selecting pickup or drop-off points.</span></div>
+            <span class="live-monitor-pill" id="live-monitor-pill">Ready</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" id="locate-btn">◎ Use my current location</button>
+
+          <div class="pin-row" id="pickup-row" onclick="setMode('pickup')">
+            <div class="pin-dot pickup">🟢</div>
+            <div class="pin-info">
+              <div class="pin-label">Pickup Point</div>
+              <div class="pin-addr" id="pickup-addr">Tap map to set</div>
+            </div>
+            <button class="pin-clear" onclick="clearPin('pickup');event.stopPropagation()" title="Clear">✕</button>
+          </div>
+
+          <div class="pin-row" id="dropoff-row" onclick="setMode('dropoff')">
+            <div class="pin-dot dropoff">🔴</div>
+            <div class="pin-info">
+              <div class="pin-label">Drop-off Point</div>
+              <div class="pin-addr" id="dropoff-addr">Tap map to set</div>
+            </div>
+            <button class="pin-clear" onclick="clearPin('dropoff');event.stopPropagation()" title="Clear">✕</button>
+          </div>
+
+          <div class="map-instruction" id="map-instruction">
+            Tap anywhere on the map to set your <strong>pickup</strong> point
+          </div>
+
+          <div class="fare-result" id="fare-result" style="display:none">
+            <div class="fare-result-head">🧾 Estimated Fare</div>
+            <div class="fare-result-body">
+              <div class="fare-row">
+                <span class="fare-row-label">📏 Distance</span>
+                <span class="fare-row-value distance" id="res-distance">—</span>
+              </div>
+              <div class="fare-divider"></div>
+              <div class="fare-row">
+                <span class="fare-row-label">Regular Fare</span>
+                <span class="fare-row-value regular" id="res-regular">—</span>
+              </div>
+              <div class="fare-row">
+                <span class="fare-row-label">Discounted Fare<br><small style="font-weight:400;color:var(--text3)">PWD · SP · Senior</small></span>
+                <span class="fare-row-value discount" id="res-discount">—</span>
+              </div>
+              <div class="gf-fare-status" id="gf-fare-status" role="status" aria-live="polite">Ready to calculate.</div>
+              <div class="small-note" style="margin-top:6px">Fare bracket is based on completed whole kilometers. A fractional remainder does not move the trip into the next kilometer bracket. Minimum charge follows the 1 km fare row.</div>
+            </div>
+          </div>
+
+          <div id="fare-actions" style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="calculateFare(true)" id="calculate-btn">
+              🧮 Calculate Fare
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="startLiveTrip()" id="live-trip-btn">
+              📍 Start Live Trip Tracking
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="stopLiveTrip()" id="stop-live-trip-btn" style="display:none">
+              ⏹ End Live Trip
+            </button>
+            <div class="gf-fare-status" id="live-trip-status" style="display:none">Waiting for live location…</div>
+            <button class="btn btn-primary btn-sm" onclick="saveLog()" id="save-btn" style="display:none">
+              💾 Save to History
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="clearAll()">
+              🔄 Reset Route
+            </button>
+          </div>
+          <div class="map-safety-strip">
+            <strong>Public safety:</strong> If you need assistance, use <b>Send SOS Alert</b>. GeoFare records the alert for authorized responders/MFRTA; it is not a replacement for emergency services.
+          </div>
+          <button class="btn sos-btn btn-sm" id="sos-map-btn" type="button">🆘 Send SOS Alert</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-commuter-dashboard">
+      <div class="panel-header">
+        <div class="panel-title">Commuter Dashboard</div>
+        <div class="panel-sub">Fare computation, route visibility, rider verification, and public safety.</div>
+      </div>
+      <div class="dashboard-wrap">
+        <div class="hero-grid">
+          <section class="hero-card">
+            <div class="role-chip" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">COMMUTER</div>
+            <h2>Know your fare before you ride.</h2>
+            <p>Set your pickup and drop-off points on the Manolo Fortich map. GeoFare uses road-network distance and the active fare matrix to produce a transparent fare reference.</p>
+            <div class="hero-meta"><span class="role-chip" style="background:#fff;color:#1f4e79;border:0">Road distance</span><span class="role-chip" style="background:#fff;color:#1f4e79;border:0">Official matrix reference</span></div>
+          </section>
+          <section class="hero-stat"><div class="kicker">Account</div><div class="big" id="commuter-name">Commuter</div><div class="small" id="commuter-status">Active account</div><button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%" data-panel="map">Open Fare Calculator</button></section>
+        </div>
+        <div class="kpi-grid" id="commuter-kpis"></div>
+        <div class="dashboard-grid">
+          <section class="form-card"><h3>Quick actions</h3><div class="card-grid">
+            <button class="btn btn-secondary" data-panel="map">🗺️ Calculate Fare</button>
+            <button class="btn btn-secondary" data-panel="matrix">📋 View Fare Matrix</button>
+            <button class="btn btn-secondary" data-panel="riders">✓ Verify Riders</button>
+            <button class="btn danger-outline" data-panel="safety">🆘 Safety & SOS</button>
+          </div></section>
+          <section class="form-card"><h3>Latest safety information</h3><div id="commuter-safety-summary"></div></section>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-rider-dashboard">
+      <div class="panel-header">
+        <div class="panel-title">Habal-Habal Rider Dashboard</div>
+        <div class="panel-sub">Fare compliance, rider verification status, ratings, and safety alerts.</div>
+      </div>
+      <div class="dashboard-wrap">
+        <div class="hero-grid">
+          <section class="hero-card">
+            <div class="role-chip" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">HABAL-HABAL RIDER</div>
+            <h2>Serve fairly. Ride safely.</h2>
+            <p>Use the active fare matrix as the reference for compliance. Authorized management can verify your rider account and review accountability records.</p>
+          </section>
+          <section class="hero-stat"><div class="kicker">Verification</div><div class="big" id="rider-verification">Pending</div><div class="small" id="rider-public-id">Public ID —</div></section>
+        </div>
+        <div class="kpi-grid" id="rider-kpis"></div>
+        <section class="form-card qr-panel">
+          <h3>My Unique Rider QR Code</h3>
+          <p class="small-note">Your QR code contains a unique rider-profile link. It becomes publicly viewable after MFRTA verification.</p>
+          <div id="rider-qr-content" style="margin-top:12px"></div>
+        </section>
+        <div class="dashboard-grid">
+          <section class="form-card">
+            <h3>Fare compliance checker</h3>
+            <p class="small-note" style="margin-bottom:12px">Enter the road distance and fare actually collected to compare it with the active matrix.</p>
+            <div class="toolbar-row">
+              <input class="form-input" type="number" min="0.1" step="0.01" id="rider-check-distance" placeholder="Distance (km)">
+              <input class="form-input" type="number" min="0" step="0.01" id="rider-check-charged" placeholder="Fare collected (₱)">
+              <button class="btn btn-primary btn-sm" type="button" id="rider-check-btn">Check</button>
+            </div>
+            <div id="rider-fare-summary"></div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:12px" data-panel="matrix">View active fare matrix</button>
+          </section>
+          <section class="form-card"><h3>Safety alerts</h3><div id="rider-alert-summary"></div><button class="btn btn-secondary btn-sm" style="margin-top:12px" data-panel="safety">Open safety center</button></section>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-safety">
+      <div class="panel-header">
+        <div class="panel-title">Public Safety Center</div>
+        <div class="panel-sub">SOS alerts and incident records coordinated through authorized GeoFare users.</div>
+      </div>
+      <div class="management-content safety-center-content">
+        <section class="safety-hero">
+          <div><span class="safety-eyebrow">GEOFare Safety Response</span><h2>SOS Alert Management</h2><p>Monitor incoming alerts, prioritize critical situations, and manage the response workflow from one organized dashboard.</p></div>
+          <div class="safety-hero-badge"><span class="live-dot"></span>Safety monitoring</div>
+        </section>
+        <div class="alert-card"><strong>Important:</strong> GeoFare records and coordinates safety alerts. It does not replace 911, police, medical, or other emergency services.</div>
+        <div class="safety-kpi-grid" id="safety-kpis"></div>
+        <div class="dashboard-grid safety-main-grid">
+          <section class="form-card" id="sos-form-card">
+            <div class="safety-section-head"><div><span class="section-label">Quick action</span><h3>Send SOS Alert</h3></div><span class="safety-priority-chip">Critical channel</span></div>
+            <p class="small-note" style="margin-bottom:14px">Briefly describe the situation. Your current location may be attached when permission is available.</p>
+            <div class="form-group"><label class="form-label">What is happening?</label><textarea class="form-textarea" id="sos-message" maxlength="500" placeholder="Describe the safety concern clearly and briefly."></textarea></div>
+            <div class="form-group"><label class="form-label">Emergency photo evidence</label><input id="sos-photo" type="file" accept="image/*" required hidden><button class="btn btn-secondary" id="sos-camera-open" type="button">📷 Open Camera</button><div class="form-hint" id="sos-camera-hint">Open your device camera, capture the emergency evidence, then send the SOS alert.</div></div>
+            <button class="btn sos-btn" id="sos-submit" type="button">🆘 Send SOS Alert</button>
+          </section>
+          <section class="form-card safety-recent-card">
+            <div class="safety-section-head"><div><span class="section-label">Activity</span><h3 id="safety-list-title">My recent alerts</h3></div><button class="btn btn-secondary btn-sm" type="button" onclick="renderSafety()">↻ Refresh</button></div>
+            <div id="my-safety-alerts"></div>
+          </section>
+        </div>
+        <section class="form-card safety-management-card" id="admin-safety-block" style="display:none;margin-top:16px">
+          <div class="safety-section-head"><div><span class="section-label">Administrator workspace</span><h3>Management Alert Queue</h3><p class="small-note">Review, filter, acknowledge, and update the response status of incoming SOS alerts.</p></div><div class="safety-queue-tools"><input class="form-input" id="safety-search" placeholder="Search alerts"><select class="form-select" id="safety-filter"><option value="all">All statuses</option><option value="New">New</option><option value="Acknowledged">Acknowledged</option><option value="Responded">Responded</option><option value="Resolved">Resolved</option><option value="Dismissed">Dismissed</option></select></div></div>
+          <div id="admin-safety-content"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-responder">
+      <div class="panel-header">
+        <div class="panel-title">Responder Safety Dashboard</div>
+        <div class="panel-sub">Receive, acknowledge, and record responses to GeoFare SOS alerts.</div>
+      </div>
+      <div class="management-content">
+        <div class="stats-grid" id="responder-stats"></div>
+        <div class="form-card"><h3>Incoming Safety Alerts</h3><div id="responder-alerts"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-route-records">
+      <div class="panel-header">
+        <div class="panel-title">Route Calculation Records</div>
+        <div class="panel-sub">Road-distance fare calculations available to authorized management accounts.</div>
+      </div>
+      <div class="management-content"><div id="route-records-content"></div></div>
+    </div>
+
+    <div class="panel" id="panel-matrix">
+      <div class="panel-header">
+        <div class="panel-title">📋 Habal-Habal Fare Matrix</div>
+        <div class="panel-sub">Joint Resolution No.1 s. 2026 — Manolo Fortich, Bukidnon</div>
+      </div>
+      <div class="matrix-content">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Distance (km)</th>
+              <th>Regular Fare / Head</th>
+              <th>Discounted Fare (PWD, SP, Senior Citizen)</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+        <div class="matrix-note">
+          <strong>⚠️ Note:</strong> Discounted fare is 20% off the regular fare, applicable to Persons with Disability (PWD), Solo Parents (SP), and Senior Citizens. 
+          Always carry your valid ID when availing the discount. Fares for distances beyond 10 km are computed proportionally.
+        </div>
+        <div class="matrix-note" style="margin-top:12px; background:var(--red-dim); border-color:var(--red);">
+          <strong style="color:var(--red);">📢 Your Rights:</strong> If a driver demands a fare higher than this official matrix, you have the right to refuse and report them. Use the <em>Report Driver</em> section in this app.
+          Use the authorized MFRTA/LGU channels for official complaint submission.
+        </div>
+      </div>
+    </div>
+    
+    <div class="panel" id="panel-logs">
+      <div class="panel-header">
+        <div class="panel-title">🕐 Calculation History</div>
+        <div class="panel-sub">Records of your recent fare calculations</div>
+      </div>
+      <div class="logs-toolbar" style="padding-top:16px">
+        <span class="logs-count" id="logs-count">0 records</span>
+        <button class="btn btn-danger btn-sm" onclick="clearLogs()">🗑 Clear All</button>
+      </div>
+      <div class="logs-content" id="logs-list">
+        <div class="log-empty">
+          <div class="log-empty-icon">🛵</div>
+          No calculations yet.<br>Use the map to calculate a fare!
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-report">
+      <div class="panel-header">
+        <div class="panel-title">⚠️ Incident / Complaint Report</div>
+        <div class="panel-sub">Document a transportation incident or complaint for administrative review</div>
+      </div>
+      <div class="report-content report-redesign">
+        <div class="report-hero">
+          <div class="report-hero-icon">⚠️</div>
+          <div><span class="report-eyebrow">GEOFare Safety & Accountability</span><h2>Report a Rider</h2><p>Submit a clear transportation-related complaint for administrative review. You may select a registered rider or report any motorcycle using its plate number.</p></div>
+        </div>
+        <div class="report-notice"><strong>Important:</strong> GeoFare records and manages complaints only. For immediate emergencies, contact the appropriate local emergency service.</div>
+        <div class="report-stepper"><div class="report-step active"><span>1</span><div><strong>Identify</strong><small>Find the rider or enter a plate</small></div></div><div class="report-step"><span>2</span><div><strong>Incident</strong><small>Add trip and violation details</small></div></div><div class="report-step"><span>3</span><div><strong>Submit</strong><small>Review and generate your report</small></div></div></div>
+        <div class="report-layout">
+          <div class="report-main-column">
+            <section class="report-section report-rider-directory" aria-labelledby="report-rider-directory-title">
+              <div class="report-section-head"><div><span class="report-section-kicker">STEP 1</span><h3 id="report-rider-directory-title">Identify the Rider</h3><p>Search the registered rider directory. If the rider is not registered, enter the motorcycle plate number manually.</p></div><span class="directory-count" id="report-rider-count">0 riders</span></div>
+              <input type="hidden" id="report-rider-id">
+              <div class="report-directory-search"><span aria-hidden="true">⌕</span><input class="form-input" id="report-rider-search" type="search" autocomplete="off" placeholder="Search by name, Rider ID, plate, association, or permit"></div>
+              <div class="report-rider-list" id="report-rider-list"><div class="report-rider-empty">Loading registered riders…</div></div>
+              <div class="report-directory-foot"><span>Not listed in the directory?</span><strong>You can still submit a report using the plate number.</strong></div>
+            </section>
+            <section class="report-section">
+              <div class="report-section-head"><div><span class="report-section-kicker">STEP 2</span><h3>Incident Details</h3><p>Provide the essential information about what happened.</p></div></div>
+              <div class="report-form-grid">
+                <div class="form-group full"><label class="form-label">Motorcycle Plate Number <b>*</b></label><input class="form-input plate-input" id="rpt-plate" placeholder="e.g. MF-1234"><div class="form-hint">This is the primary identifier for the complaint.</div></div>
+                <div class="form-group"><label class="form-label">Date & Time <b>*</b></label><input class="form-input" type="datetime-local" id="rpt-datetime"></div>
+                <div class="form-group"><label class="form-label">Fare Demanded (₱) <b>*</b></label><input class="form-input" type="number" id="rpt-fare" placeholder="e.g. 150"></div>
+                <div class="form-group full"><label class="form-label">Route <b>*</b></label><input class="form-input" id="rpt-route" placeholder="e.g. Manolo Fortich Poblacion → Dahilayan"></div>
+                <div class="form-group full"><label class="form-label">Type of Violation <b>*</b></label><select class="form-select" id="rpt-type"><option value="">Select a violation type</option><option value="overcharging">Overcharging / Higher fare than matrix</option><option value="refuse-discount">Refusing PWD / Senior / SP discount</option><option value="rude-conduct">Rude or threatening conduct</option><option value="unsafe-driving">Unsafe or reckless driving</option><option value="other">Other violation</option></select></div>
+                <div class="form-group full"><label class="form-label">Detailed Description <b>*</b></label><textarea class="form-textarea" id="rpt-desc" placeholder="Clearly describe what happened, including relevant actions, statements, or circumstances."></textarea><div class="form-hint">Provide factual details to help the administrator review the report.</div></div>
+              </div>
+            </section>
+          </div>
+          <aside class="report-side-column">
+            <section class="report-section reporter-card"><div class="report-section-head"><div><span class="report-section-kicker">ACCOUNT INFORMATION</span><h3>Your Information</h3><p>Your account name is filled in automatically.</p></div></div><div class="form-group"><label class="form-label">Your Name</label><input class="form-input" id="rpt-name" placeholder="Your account name"></div><div class="report-privacy">🔒 Your identity is treated as confidential information.</div></section>
+            <section class="report-summary-card"><span class="report-section-kicker">BEFORE YOU CONTINUE</span><h3>Review Your Report</h3><ul><li>Confirm the plate number</li><li>Check the incident date and route</li><li>Select the correct violation</li><li>Describe the incident clearly</li></ul><button class="btn btn-primary report-generate" onclick="generateReport()">Generate Report Slip</button><button class="btn btn-secondary report-reset" onclick="clearReport()">Reset Form</button></section>
+          </aside>
+        </div>
+        <div class="report-preview" id="report-preview">
+          <div class="rp-header"><div class="rp-badge">Citizen Complaint Report</div><div class="rp-title">Habal-Habal Driver Complaint</div><div class="rp-sub">Manolo Fortich, Bukidnon • MFRTA-CADO</div></div><div id="rp-fields"></div><div class="rp-footer">Reference No: <span class="rp-ref" id="rp-ref">—</span><br>Generated via GeoFare Fare Calculator · manolofortich.gov.ph<br>Submit to: <a href="mailto:mfrta@manolofortich.gov.ph">mfrta@manolofortich.gov.ph</a> or call 0917-159-5855<br><em>This document serves as a prima facie record of your complaint.</em></div>
+        </div>
+        <div id="report-actions" class="report-actions"><button class="btn btn-primary btn-sm" id="save-report-local-btn" type="button">💾 Save Report</button><button class="btn btn-primary btn-sm" id="mfrta-gmail-btn" type="button">📧 Submit to MFRTA Gmail</button><button class="btn btn-secondary btn-sm" id="download-report-btn" type="button">⬇️ Download Report File</button><button class="btn btn-secondary btn-sm" id="print-report-btn" type="button">🖨️ Print Report</button><button class="btn btn-secondary btn-sm" id="new-report-btn" type="button">✕ Start New Report</button></div>
+        <div id="saved-reports-section" class="saved-reports-section"><div class="about-section-title">📁 Saved Reports</div><div class="report-list" id="saved-reports-list"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-about">
+      <div class="panel-header">
+        <div class="panel-title">ℹ️ About GeoFare</div>
+        <div class="panel-sub">Project scope, researchers, and technical basis</div>
+      </div>
+      <div class="about-content">
+        <div class="about-hero">
+          <div class="about-hero-tag">🛵 For the Riders of Manolo Fortich</div>
+          <div class="about-hero-title">Know Your Fare.<br>Know Your Rights.</div>
+          <div class="about-hero-sub">A role-aware GIS fare computation and management system for commuters, habal-habal riders, and authorized transportation management personnel.</div>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title">🌱 Why this was made</div>
+          <p>With the implementation of the new Habal-Habal Flexible Fare Matrix under Joint Resolution No.1 s. 2026, many passengers — especially the elderly and those unfamiliar with technology — are unaware of the official fares. This leads to confusion, and sometimes overcharging.</p>
+          <p>GeoFare was built to put the official fare matrix in everyone's pocket, with an easy map-based calculator so anyone can know exactly how much their ride should cost before they even mount the motorcycle.</p>
+          <p>GeoFare includes an optional, user-initiated Live GPS Trip Monitoring mode. When the user grants browser location permission and starts a session, the system displays their current movement and estimates the distance travelled. It does not provide ride booking, payments, or emergency dispatch.</p>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title">👤 Built by</div>
+          <div class="about-card">
+            <div class="about-avatar">🎓</div>
+            <div>
+              <div class="about-name">GeoFare Research Team</div>
+              <div class="about-role">
+                <strong>Auggie John Fred G. Manginsay</strong><br>
+                <strong>Rian S. Cat-awan</strong><br>
+                <strong>Weniel A. Raña</strong><br>
+                <strong>Northern Bukidnon State College</strong><br>
+                Manolo Fortich, Bukidnon
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title">📜 Legal Basis</div>
+          <div class="fare-ref-box">
+            <strong>Joint Resolution No.1 s. 2026</strong><br>
+            Sangguniang Bayan – Habal-Habal Associations – MFRTA-CADO<br>
+            Municipality of Manolo Fortich, Province of Bukidnon<br><br>
+            Fare and regulatory information should be verified against the current authorized LGU/MFRTA record.
+          </div>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title">⚙️ How it works</div>
+          <p>The map uses OpenStreetMap data. When you drop a pickup and drop-off pin, the app calculates the actual road distance between both points using OSRM (Open Source Routing Machine) — the same road network your habal-habal driver follows — and references the official fare table to compute your fare instantly.</p>
+          <p>When Supabase is configured, authenticated records are stored in the application database. Development mode uses an isolated local mock data provider. The Report feature generates a printable slip you can use when filing a complaint with the LGU or MFRTA.</p>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title">✉️ Contact the Developer</div>
+          <div class="about-card" style="background:var(--accent-dim); border-color:var(--accent); border-width:1.5px;">
+            <div class="about-avatar" style="background:var(--accent); font-size:20px;">💬</div>
+            <div>
+              <div class="about-name" style="font-size:15px;">GeoFare Research Team</div>
+              <div class="about-role" style="margin-top:6px; line-height:1.8;">
+                For project feedback, bug reports, or collaboration:<br>
+                <a href="mailto:auggiejohnfred504@gmail.com" style="color:var(--accent); font-weight:600; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; margin-top:4px;">
+                  📧 auggiejohnfred504@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="about-section">
+          <div class="about-section-title" style="color:var(--text3)">Version</div>
+          <p style="font-size:12.5px; color:var(--text3);">GeoFare v1.0 · Open source · Hosted on GitHub + Vercel</p>
+        </div>
+      </div>
+    </div>
+
+<div class="panel" id="panel-riders">
+  <div class="panel-header">
+    <div class="panel-title">Verified Habal-Habal Riders</div>
+    <div class="panel-sub">Search registered riders and review public verification information.</div>
+  </div>
+  <div class="management-content">
+    <div class="rider-search-grid">
+      <input class="form-input" id="rider-search" placeholder="Name">
+      <input class="form-input" id="rider-search-plate" placeholder="Plate number">
+      <input class="form-input" id="rider-search-permit" placeholder="Business permit no.">
+      <input class="form-input" id="rider-search-group" placeholder="Ally / group">
+      <input class="form-input" id="rider-search-make" placeholder="Make">
+      <input class="form-input" id="rider-search-qr" placeholder="QR token / scanned URL">
+    </div>
+    <div class="toolbar-row" style="margin-bottom:14px">
+      <button class="btn btn-primary btn-sm" id="rider-search-btn" type="button">Search Verified Riders</button>
+      <button class="btn btn-secondary btn-sm" id="scan-rider-qr-btn" type="button">📷 Scan Rider QR</button>
+    </div>
+    <div id="rider-results" class="card-grid"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-ratings">
+  <div class="panel-header">
+    <div class="panel-title">Rider Ratings</div>
+    <div class="panel-sub">Professionalism, safety, punctuality, and service quality.</div>
+  </div>
+  <div class="management-content">
+    <div class="info-banner">Ratings are feedback records for accountability. They are not a guarantee of physical safety.</div>
+    <div id="ratings-content"></div>
+    <form id="rating-form" class="form-card">
+      <h3>Submit Rider Feedback</h3>
+      <div class="form-group"><label class="form-label" for="rating-rider">Verified Rider</label><select class="form-select" id="rating-rider" required></select></div>
+      <div class="rating-grid star-rating-grid">
+        <div class="star-field"><span>Professionalism</span><div class="star-input" data-input="rate-prof" aria-label="Professionalism rating"></div><input type="hidden" id="rate-prof" value="" required></div>
+        <div class="star-field"><span>Safety</span><div class="star-input" data-input="rate-safe" aria-label="Safety rating"></div><input type="hidden" id="rate-safe" value="" required></div>
+        <div class="star-field"><span>Punctuality</span><div class="star-input" data-input="rate-punct" aria-label="Punctuality rating"></div><input type="hidden" id="rate-punct" value="" required></div>
+        <div class="star-field"><span>Service Quality</span><div class="star-input" data-input="rate-service" aria-label="Service Quality rating"></div><input type="hidden" id="rate-service" value="" required></div>
+      </div>
+      <div class="form-group"><label class="form-label" for="rate-comment">Comment (optional)</label><textarea class="form-textarea" id="rate-comment" maxlength="500"></textarea></div>
+      <button class="btn btn-primary" type="submit">Submit Rating</button>
+    </form>
+  </div>
+</div>
+
+<div class="panel" id="panel-reports">
+  <div class="panel-header">
+    <div class="panel-title" id="reports-title">Incident & Complaint Reports</div>
+    <div class="panel-sub">Records submitted for administrative review. This module does not provide emergency response.</div>
+  </div>
+  <div class="management-content">
+    <div class="toolbar-row">
+      <select class="form-select" id="report-filter"><option value="all">All statuses</option><option>New</option><option>Under Review</option><option>Resolved</option><option>Dismissed</option></select>
+      <button class="btn btn-secondary btn-sm" id="refresh-reports">Refresh</button>
+    </div>
+    <div id="reports-content"></div>
+    <div id="integrated-safety-section-anchor"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-admin">
+  <div class="panel-header">
+    <div class="panel-title">Administrator / MFRTA Dashboard</div>
+    <div class="panel-sub">Management, verification, fare policy, reports, and accountability.</div>
+  </div>
+  <div class="management-content">
+    <div class="stats-grid" id="admin-stats"></div>
+    <div class="admin-grid">
+      <section class="form-card"><h3>Pending Rider Verification</h3><div id="pending-riders"></div></section>
+      <section class="form-card"><h3>Recent Administrative Activity</h3><div id="audit-preview"></div></section>
+    </div>
+    <div class="account-monitor-grid">
+      <section class="form-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Live Account Monitoring</h3><span class="small-note"><span class="live-dot"></span>Live data</span></div>
+        <p class="small-note" style="margin-bottom:10px">New commuter and rider accounts appear here as soon as they are created or synchronized.</p>
+        <div id="admin-live-users" class="monitor-list"></div>
+      </section>
+      <section class="form-card"><h3>Account Activity Log</h3><p class="small-note" style="margin-bottom:10px">Registration, verification, profile, and account-status events.</p><div id="admin-account-events"></div></section>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-registered-riders">
+  <div class="panel-header">
+    <div class="panel-title">Registered Habal-Habal Riders</div>
+    <div class="panel-sub">Authoritative MFRTA source records, verification status, search, filter, and controlled CRUD.</div>
+  </div>
+  <div class="management-content">
+    <div class="info-banner seed-note">
+      <strong>Registered rider registry.</strong> Existing verified rider accounts and the supplied MFRTA registration records are displayed together. A rider does not need a GeoFare login account to appear here. Source records are preserved; administrative edits are stored as controlled overrides and database records are updated when permitted.
+    </div>
+    <div class="rider-search-grid">
+      <input class="form-input" id="admin-rider-search" placeholder="Name / plate / permit">
+      <select class="form-select" id="admin-rider-group"><option value="">All associations</option></select>
+      <select class="form-select" id="admin-rider-status"><option value="">All verification statuses</option><option>Pending</option><option>Verified</option><option>Rejected</option></select>
+      <select class="form-select" id="admin-rider-make"><option value="">All makes</option></select>
+      <button class="btn btn-primary" id="admin-add-rider" type="button">+ Add Rider</button><button class="btn btn-secondary" id="admin-rider-refresh" type="button">Refresh</button><button class="btn btn-primary" id="open-qr-directory" type="button">▦ QR Directory</button>
+    </div>
+    <div id="registered-riders-content"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-fare-admin">
+  <div class="panel-header">
+    <div class="panel-title">Fare Matrix Management</div>
+    <div class="panel-sub">Versioned fare data. Values are not silently overwritten.</div>
+  </div>
+  <div class="management-content">
+    <div class="info-banner">Only authorized Administrator / MFRTA accounts may change the active fare matrix. The supplied prototype contains development values that must be verified against the official LGU record before production use.</div>
+    <form id="fare-admin-form" class="form-card">
+      <input type="hidden" id="fare-edit-id">
+      <div class="fare-admin-form-grid"><input class="form-input" type="number" min="0" step="0.01" id="fare-min" placeholder="Minimum distance (km)"><input class="form-input" type="number" min="0" step="0.01" id="fare-max" placeholder="Maximum distance (km)"><input class="form-input" type="text" id="fare-version" placeholder="Version code (e.g. MFRTA-2026-01)"></div>
+      <div class="fare-admin-meta"><input class="form-input" type="number" min="0" step="0.01" id="fare-regular" placeholder="Regular fare"><input class="form-input" type="number" min="0" step="0.01" id="fare-discount" placeholder="Discounted fare"><input class="form-input" type="datetime-local" id="fare-effective-from"></div>
+      <div class="fare-admin-actions"><select class="form-select" id="fare-status" aria-label="Fare rule status"><option value="active">Active</option></select><button class="btn btn-primary" id="fare-save-btn" type="submit">Save Fare Rule</button><button class="btn btn-secondary" id="fare-cancel-edit" type="button">Cancel Edit</button></div>
+    </form>
+    <div class="info-banner">This single workspace combines the active fare matrix view and fare management CRUD. Editing updates the selected record instead of blindly inserting a duplicate.</div>
+    <div id="fare-admin-table"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-users">
+  <div class="panel-header">
+    <div class="panel-title">User Management</div>
+    <div class="panel-sub">Manage account status and role records. Passwords are never displayed.</div>
+  </div>
+  <div class="management-content">
+    <div class="info-banner">Administrators can edit registered personal details, role, account status, and rider registration details. Authentication passwords are never displayed or edited here.</div>
+    <div id="users-content"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-audit">
+  <div class="panel-header">
+    <div class="panel-title">Activity / Audit Logs</div>
+    <div class="panel-sub">Administrative actions are recorded for accountability.</div>
+  </div>
+  <div class="management-content"><div id="audit-content"></div></div>
+</div>
+
+<div class="panel" id="panel-profile">
+  <div class="panel-header"><div class="panel-title">My Profile</div><div class="panel-sub">Role-aware account information.</div></div>
+  <div class="management-content"><div id="profile-content"></div></div>
+</div>
+
+<div class="profile-modal" id="rider-profile-modal" role="dialog" aria-modal="true" aria-labelledby="public-rider-title">
+  <div class="profile-modal-card">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+      <div>
+        <div class="role-chip" style="display:inline-flex;background:var(--green-dim);color:var(--green);border-color:var(--green)">VERIFIED RIDER</div>
+        <h2 id="public-rider-title" style="margin-top:8px;font-family:'Syne',sans-serif">Rider Profile</h2>
+        <div class="muted" id="public-rider-subtitle"></div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="close-rider-profile" type="button">Close</button>
+    </div>
+    <div id="public-rider-details"></div>
+    <div class="toolbar-row" style="margin-top:16px">
+      <button class="btn btn-primary" id="public-rate-btn" type="button">Rate Rider</button>
+      <button class="btn btn-danger" id="public-report-btn" type="button">Report Rider</button>
+    </div>
+  </div>
+</div>
+
+<div class="user-edit-modal" id="rider-edit-modal" role="dialog" aria-modal="true">
+  <div class="user-edit-card">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px"><div><div class="role-chip">REGISTERED RIDER</div><h2 style="font-family:'Syne',sans-serif;margin-top:8px" id="rider-edit-title">Edit Registered Rider</h2><div class="muted">Changes apply to the registered rider record and connected public profile.</div></div><button class="btn btn-secondary btn-sm" id="close-rider-edit" type="button">Close</button></div>
+    <form id="rider-edit-form"><input type="hidden" id="edit-rider-id"><div class="user-edit-grid">
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="edit-rider-name" required maxlength="160"></div>
+      <div class="form-group"><label class="form-label">Association</label><input class="form-input" id="edit-rider-group" maxlength="180"></div>
+      <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="edit-rider-address" maxlength="220"></div>
+      <div class="form-group"><label class="form-label">License No.</label><input class="form-input" id="edit-rider-license" maxlength="60"></div>
+      <div class="form-group"><label class="form-label">License Expiry</label><input class="form-input" id="edit-rider-expiry" maxlength="40"></div>
+      <div class="form-group"><label class="form-label">OR/CR Name</label><input class="form-input" id="edit-rider-orcr" maxlength="160"></div>
+      <div class="form-group"><label class="form-label">Plate Number</label><input class="form-input" id="edit-rider-plate" maxlength="40"></div>
+      <div class="form-group"><label class="form-label">Motorcycle Make</label><input class="form-input" id="edit-rider-make" maxlength="60"></div>
+      <div class="form-group"><label class="form-label">Contact Number</label><input class="form-input" id="edit-rider-contact" maxlength="40"></div>
+      <div class="form-group"><label class="form-label">Business Permit No.</label><input class="form-input" id="edit-rider-permit" maxlength="80"></div>
+      <div class="form-group"><label class="form-label">Verification Status</label><select class="form-select" id="edit-rider-status"><option>Pending</option><option>Verified</option><option>Rejected</option></select></div>
+      <div class="form-group"><label class="form-label">Record Status</label><select class="form-select" id="edit-rider-record-status"><option>Active</option><option>Archived</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Remarks</label><textarea class="form-textarea" id="edit-rider-remarks" maxlength="500"></textarea></div>
+    <div class="table-actions"><button class="btn btn-primary" type="submit">Save Rider</button><button class="btn btn-secondary" id="cancel-rider-edit" type="button">Cancel</button></div></form>
+  </div>
+</div>
+
+<div class="profile-modal" id="admin-qr-modal" role="dialog" aria-modal="true">
+  <div class="profile-modal-card" style="width:min(1100px,100%);max-height:94vh">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div class="role-chip">MFRTA QR DIRECTORY</div><h2 style="font-family:'Syne',sans-serif;margin-top:8px">Registered Rider QR Codes</h2><div class="muted">One permanent QR code per registered rider. Organized by Rider ID and rider name.</div></div><button class="btn btn-secondary btn-sm" id="close-admin-qr" type="button">Close</button></div>
+    <div class="toolbar-row" style="margin-top:16px"><input class="form-input" id="admin-qr-search" placeholder="Search rider name, ID, plate or association"><button class="btn btn-primary btn-sm" id="generate-all-qr" type="button">Generate Missing QR</button><button class="btn btn-secondary btn-sm" id="print-qr-directory" type="button">Print Directory</button></div>
+    <div id="admin-qr-directory" class="qr-directory"></div>
+  </div>
+</div>
+
+<div class="user-edit-modal" id="user-edit-modal" role="dialog" aria-modal="true">
+  <div class="user-edit-card">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px"><div><div class="role-chip">ADMINISTRATOR EDIT</div><h2 style="font-family:'Syne',sans-serif;margin-top:8px">Edit User Account</h2><div class="muted" id="user-edit-subtitle"></div></div><button class="btn btn-secondary btn-sm" id="close-user-edit" type="button">Close</button></div>
+    <form id="user-edit-form"><input type="hidden" id="edit-user-id"><div class="user-edit-grid">
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="edit-full-name" required maxlength="120"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="edit-email" readonly></div>
+      <div class="form-group"><label class="form-label">Contact Number</label><input class="form-input" id="edit-contact" maxlength="30"></div>
+      <div class="form-group"><label class="form-label">Address / Barangay</label><input class="form-input" id="edit-address" maxlength="180"></div>
+      <div class="form-group"><label class="form-label">Role</label><select class="form-select" id="edit-role"><option value="commuter">Commuter</option><option value="rider">Habal-Habal Rider</option><option value="admin">Administrator / MFRTA</option><option value="responder">Authorized Responder</option></select></div>
+      <div class="form-group"><label class="form-label">Account Status</label><select class="form-select" id="edit-status"><option>active</option><option>suspended</option></select></div>
+    </div>
+    <div id="edit-rider-fields" class="form-card" style="display:none;margin:4px 0 16px"><h3>Rider Registration Details</h3><div class="user-edit-grid">
+      <div class="form-group"><label class="form-label">Ally / Group / Association</label><input class="form-input" id="edit-group" maxlength="180"></div>
+      <div class="form-group"><label class="form-label">Registered Business Permit No.</label><input class="form-input" id="edit-permit" maxlength="80"></div>
+      <div class="form-group"><label class="form-label">Plate Number</label><input class="form-input" id="edit-plate" maxlength="30"></div>
+      <div class="form-group"><label class="form-label">Verification Status</label><select class="form-select" id="edit-verification"><option>Pending</option><option>Verified</option><option>Rejected</option></select></div>
+    </div></div>
+    <div class="table-actions"><button class="btn btn-primary" type="submit">Save Changes</button><button class="btn btn-secondary" id="cancel-user-edit" type="button">Cancel</button></div></form>
+  </div>
+</div>
+
+<div class="scan-modal" id="qr-scan-modal" role="dialog" aria-modal="true"><div class="scan-card">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px"><div><div class="role-chip">RIDER QR SCANNER</div><h2 style="font-family:'Syne',sans-serif;margin-top:7px">Scan Rider QR</h2></div><button class="btn btn-secondary btn-sm" id="close-qr-scanner" type="button">Close</button></div>
+  <div id="qr-reader"></div><div class="scan-help">Point your camera at the rider's GeoFare QR code. Camera scanning requires browser permission and HTTPS (or localhost). If camera scanning is unavailable, paste the QR URL/token below.</div>
+  <div class="toolbar-row" style="margin-top:12px"><input class="form-input" id="qr-manual-input" placeholder="Paste QR profile URL or token"><button class="btn btn-primary" id="qr-manual-open" type="button">Open</button></div>
+</div></div>
+</main>
+</div>
+
+<div class="loading-overlay" id="loading-overlay"><div class="loading-card"><span id="loading-message">Working…</span></div></div>
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="assets/js/06-inline-06.js"></script>
+
+
+
+
+<script src="assets/js/07-geofare-consolidated-final-runtime.js"></script>
+
+<script src="assets/js/08-geofare-safe-enhancements-runtime.js"></script>
+
+
+<script id="geofare-final-layout-runtime">
+
+</script>
+
+
+<script src="assets/js/10-geofare-final-fix-runtime.js"></script>
+
+
+<script src="assets/js/11-geofare-final-visual-admin-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="assets/js/12-geofare-final-access-and-privacy-patch.js"></script>
+<script src="assets/js/13-inline-13.js"></script>
+
+<div class="gf-camera-modal" id="gf-camera-modal" role="dialog" aria-modal="true" aria-label="Capture emergency photo">
+  <div class="gf-camera-box">
+    <h3 style="margin:0 0 12px">Capture emergency photo</h3>
+    <video id="gf-camera-video" class="gf-camera-video" autoplay playsinline muted></video>
+    <p class="gf-camera-status" id="gf-camera-status">Allow camera access when prompted.</p>
+    <div class="gf-camera-actions"><button type="button" class="gf-camera-cancel" id="gf-camera-cancel">Cancel</button><button type="button" class="gf-camera-capture" id="gf-camera-capture" disabled>Capture Photo</button></div>
+  </div>
+</div>
+<script src="assets/js/14-inline-14.js"></script>
+<script src="assets/js/15-geofare-requested-fixes.js"></script>
+<script src="assets/js/16-geofare-access-control-hardening.js"></script>
+
+<script src="assets/js/17-geofare-role-and-submission-repair.js"></script>
+
+<script src="assets/js/18-geofare-final-rating-reliability-fix.js"></script>
+
+<script src="assets/js/19-inline-19.js"></script>
+
+<script src="assets/js/20-geofare-report-receipt-and-role-fix.js"></script>
+
+
+
+<script src="assets/js/21-geofare-route-sheet-runtime.js"></script>
+<div class="gf-admin-desktop-only" id="gf-admin-desktop-only" role="alert">
+  <div class="gf-admin-desktop-only-card">
+    <div class="gf-admin-desktop-only-icon">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+    </div>
+    <div class="gf-admin-desktop-only-kicker">GeoFare · MFRTA Admin</div>
+    <h2 class="gf-admin-desktop-only-title">Desktop Only</h2>
+    <p class="gf-admin-desktop-only-text">The Admin Dashboard is only available on a desktop or laptop computer. Please sign in from a desktop to continue.</p>
+    <button class="btn btn-primary gf-admin-desktop-only-btn" id="gf-admin-desktop-only-logout" type="button">Log out</button>
+  </div>
+</div>
+
+<script src="assets/js/22-geofare-admin-desktop-only-runtime.js"></script>
+<script src="assets/js/23-geofare-post-defense-refinement.js"></script>
+
+
+<script src="assets/js/24-geofare-defense-ui-v2-runtime.js"></script>
+
+<script src="assets/js/25-geofare-interaction-v3-runtime.js"></script>
+
+<script src="assets/js/26-geofare-design-v4-runtime.js"></script>
+
+
+
+
+
+
+
+<script src="assets/js/27-geofare-polish-v7-js.js"></script>
+
+</body></html>

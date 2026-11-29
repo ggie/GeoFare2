@@ -1,0 +1,31 @@
+<div class="panel" id="panel-safety">
+      <div class="panel-header">
+        <div class="panel-title">Public Safety Center</div>
+        <div class="panel-sub">SOS alerts and incident records coordinated through authorized GeoFare users.</div>
+      </div>
+      <div class="management-content safety-center-content">
+        <section class="safety-hero">
+          <div><span class="safety-eyebrow">GEOFare Safety Response</span><h2>SOS Alert Management</h2><p>Monitor incoming alerts, prioritize critical situations, and manage the response workflow from one organized dashboard.</p></div>
+          <div class="safety-hero-badge"><span class="live-dot"></span>Safety monitoring</div>
+        </section>
+        <div class="alert-card"><strong>Important:</strong> GeoFare records and coordinates safety alerts. It does not replace 911, police, medical, or other emergency services.</div>
+        <div class="safety-kpi-grid" id="safety-kpis"></div>
+        <div class="dashboard-grid safety-main-grid">
+          <section class="form-card" id="sos-form-card">
+            <div class="safety-section-head"><div><span class="section-label">Quick action</span><h3>Send SOS Alert</h3></div><span class="safety-priority-chip">Critical channel</span></div>
+            <p class="small-note" style="margin-bottom:14px">Briefly describe the situation. Your current location may be attached when permission is available.</p>
+            <div class="form-group"><label class="form-label">What is happening?</label><textarea class="form-textarea" id="sos-message" maxlength="500" placeholder="Describe the safety concern clearly and briefly."></textarea></div>
+            <div class="form-group"><label class="form-label">Emergency photo evidence</label><input id="sos-photo" type="file" accept="image/*" required hidden><button class="btn btn-secondary" id="sos-camera-open" type="button">📷 Open Camera</button><div class="form-hint" id="sos-camera-hint">Open your device camera, capture the emergency evidence, then send the SOS alert.</div></div>
+            <button class="btn sos-btn" id="sos-submit" type="button">🆘 Send SOS Alert</button>
+          </section>
+          <section class="form-card safety-recent-card">
+            <div class="safety-section-head"><div><span class="section-label">Activity</span><h3 id="safety-list-title">My recent alerts</h3></div><button class="btn btn-secondary btn-sm" type="button" onclick="renderSafety()">↻ Refresh</button></div>
+            <div id="my-safety-alerts"></div>
+          </section>
+        </div>
+        <section class="form-card safety-management-card" id="admin-safety-block" style="display:none;margin-top:16px">
+          <div class="safety-section-head"><div><span class="section-label">Administrator workspace</span><h3>Management Alert Queue</h3><p class="small-note">Review, filter, acknowledge, and update the response status of incoming SOS alerts.</p></div><div class="safety-queue-tools"><input class="form-input" id="safety-search" placeholder="Search alerts"><select class="form-select" id="safety-filter"><option value="all">All statuses</option><option value="New">New</option><option value="Acknowledged">Acknowledged</option><option value="Responded">Responded</option><option value="Resolved">Resolved</option><option value="Dismissed">Dismissed</option></select></div></div>
+          <div id="admin-safety-content"></div>
+        </section>
+      </div>
+    </div>

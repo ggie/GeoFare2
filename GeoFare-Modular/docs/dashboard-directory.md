@@ -1,0 +1,21 @@
+# Dashboard and module directory
+
+- `views/panel-map.html` — `panel-map` dashboard/module markup.
+- `views/panel-commuter-dashboard.html` — `panel-commuter-dashboard` dashboard/module markup.
+- `views/panel-rider-dashboard.html` — `panel-rider-dashboard` dashboard/module markup.
+- `views/panel-safety.html` — `panel-safety` dashboard/module markup.
+- `views/panel-responder.html` — `panel-responder` dashboard/module markup.
+- `views/panel-route-records.html` — `panel-route-records` dashboard/module markup.
+- `views/panel-matrix.html` — `panel-matrix` dashboard/module markup.
+- `views/panel-logs.html` — `panel-logs` dashboard/module markup.
+- `views/panel-report.html` — `panel-report` dashboard/module markup.
+- `views/panel-about.html` — `panel-about` dashboard/module markup.
+- `views/panel-riders.html` — `panel-riders` dashboard/module markup.
+- `views/panel-ratings.html` — `panel-ratings` dashboard/module markup.
+- `views/panel-reports.html` — `panel-reports` dashboard/module markup.
+- `views/panel-admin.html` — `panel-admin` dashboard/module markup.
+- `views/panel-registered-riders.html` — `panel-registered-riders` dashboard/module markup.
+- `views/panel-fare-admin.html` — `panel-fare-admin` dashboard/module markup.
+- `views/panel-users.html` — `panel-users` dashboard/module markup.
+- `views/panel-audit.html` — `panel-audit` dashboard/module markup.
+- `views/panel-profile.html` — `panel-profile` dashboard/module markup.

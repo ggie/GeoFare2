@@ -1,0 +1,27 @@
+<div class="panel" id="panel-commuter-dashboard">
+      <div class="panel-header">
+        <div class="panel-title">Commuter Dashboard</div>
+        <div class="panel-sub">Fare computation, route visibility, rider verification, and public safety.</div>
+      </div>
+      <div class="dashboard-wrap">
+        <div class="hero-grid">
+          <section class="hero-card">
+            <div class="role-chip" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">COMMUTER</div>
+            <h2>Know your fare before you ride.</h2>
+            <p>Set your pickup and drop-off points on the Manolo Fortich map. GeoFare uses road-network distance and the active fare matrix to produce a transparent fare reference.</p>
+            <div class="hero-meta"><span class="role-chip" style="background:#fff;color:#1f4e79;border:0">Road distance</span><span class="role-chip" style="background:#fff;color:#1f4e79;border:0">Official matrix reference</span></div>
+          </section>
+          <section class="hero-stat"><div class="kicker">Account</div><div class="big" id="commuter-name">Commuter</div><div class="small" id="commuter-status">Active account</div><button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%" data-panel="map">Open Fare Calculator</button></section>
+        </div>
+        <div class="kpi-grid" id="commuter-kpis"></div>
+        <div class="dashboard-grid">
+          <section class="form-card"><h3>Quick actions</h3><div class="card-grid">
+            <button class="btn btn-secondary" data-panel="map">🗺️ Calculate Fare</button>
+            <button class="btn btn-secondary" data-panel="matrix">📋 View Fare Matrix</button>
+            <button class="btn btn-secondary" data-panel="riders">✓ Verify Riders</button>
+            <button class="btn danger-outline" data-panel="safety">🆘 Safety & SOS</button>
+          </div></section>
+          <section class="form-card"><h3>Latest safety information</h3><div id="commuter-safety-summary"></div></section>
+        </div>
+      </div>
+    </div>

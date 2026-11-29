@@ -1,0 +1,112 @@
+<div class="panel active" id="panel-map">
+      <div class="map-wrapper">
+        <div id="map"></div>
+
+        <div id="mobile-fare-float">
+          <div class="mff-rows">
+            <div class="mff-row">
+              <span class="mff-label">📏 Distance</span>
+              <strong class="mff-val" id="mff-dist">—</strong>
+            </div>
+            <div class="mff-divider"></div>
+            <div class="mff-row">
+              <span class="mff-label">Regular Fare</span>
+              <strong class="mff-val accent" id="mff-reg">—</strong>
+            </div>
+            <div class="mff-row">
+              <span class="mff-label">Discounted <small>(PWD · SP · Senior)</small></span>
+              <strong class="mff-val green" id="mff-disc">—</strong>
+            </div>
+          </div>
+          <button class="mff-close" onclick="clearAll()" title="Reset">✕</button>
+        </div>
+
+      </div>
+      <div class="map-sidebar" id="map-sidebar">
+        <div class="map-ctrl-head">
+          <div class="map-ctrl-title">📍 Set Route</div>
+          <div class="map-ctrl-sub">Tap on map • Distance via actual roads</div>
+          <div class="loading-line" id="loading-line"></div>
+        </div>
+        <div class="map-ctrl-body">
+          
+          <div class="map-mode-btns">
+            <button class="map-mode-btn active-mode" id="mode-pickup" onclick="setMode('pickup')">🟢 Pickup</button>
+            <button class="map-mode-btn" id="mode-dropoff" onclick="setMode('dropoff')">🔴 Drop-off</button>
+            <button class="map-mode-btn live-mode-btn" id="mode-live" onclick="setMode('live')">📡 Live Monitor</button>
+          </div>
+          <div class="live-monitor-card" id="live-monitor-card">
+            <div class="live-monitor-icon">📡</div>
+            <div class="live-monitor-copy"><strong>Live GPS Fare Tracking</strong><span>Track your movement and calculate the running fare without selecting pickup or drop-off points.</span></div>
+            <span class="live-monitor-pill" id="live-monitor-pill">Ready</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" id="locate-btn">◎ Use my current location</button>
+
+          <div class="pin-row" id="pickup-row" onclick="setMode('pickup')">
+            <div class="pin-dot pickup">🟢</div>
+            <div class="pin-info">
+              <div class="pin-label">Pickup Point</div>
+              <div class="pin-addr" id="pickup-addr">Tap map to set</div>
+            </div>
+            <button class="pin-clear" onclick="clearPin('pickup');event.stopPropagation()" title="Clear">✕</button>
+          </div>
+
+          <div class="pin-row" id="dropoff-row" onclick="setMode('dropoff')">
+            <div class="pin-dot dropoff">🔴</div>
+            <div class="pin-info">
+              <div class="pin-label">Drop-off Point</div>
+              <div class="pin-addr" id="dropoff-addr">Tap map to set</div>
+            </div>
+            <button class="pin-clear" onclick="clearPin('dropoff');event.stopPropagation()" title="Clear">✕</button>
+          </div>
+
+          <div class="map-instruction" id="map-instruction">
+            Tap anywhere on the map to set your <strong>pickup</strong> point
+          </div>
+
+          <div class="fare-result" id="fare-result" style="display:none">
+            <div class="fare-result-head">🧾 Estimated Fare</div>
+            <div class="fare-result-body">
+              <div class="fare-row">
+                <span class="fare-row-label">📏 Distance</span>
+                <span class="fare-row-value distance" id="res-distance">—</span>
+              </div>
+              <div class="fare-divider"></div>
+              <div class="fare-row">
+                <span class="fare-row-label">Regular Fare</span>
+                <span class="fare-row-value regular" id="res-regular">—</span>
+              </div>
+              <div class="fare-row">
+                <span class="fare-row-label">Discounted Fare<br><small style="font-weight:400;color:var(--text3)">PWD · SP · Senior</small></span>
+                <span class="fare-row-value discount" id="res-discount">—</span>
+              </div>
+              <div class="gf-fare-status" id="gf-fare-status" role="status" aria-live="polite">Ready to calculate.</div>
+              <div class="small-note" style="margin-top:6px">Fare bracket is based on completed whole kilometers. A fractional remainder does not move the trip into the next kilometer bracket. Minimum charge follows the 1 km fare row.</div>
+            </div>
+          </div>
+
+          <div id="fare-actions" style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="calculateFare(true)" id="calculate-btn">
+              🧮 Calculate Fare
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="startLiveTrip()" id="live-trip-btn">
+              📍 Start Live Trip Tracking
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="stopLiveTrip()" id="stop-live-trip-btn" style="display:none">
+              ⏹ End Live Trip
+            </button>
+            <div class="gf-fare-status" id="live-trip-status" style="display:none">Waiting for live location…</div>
+            <button class="btn btn-primary btn-sm" onclick="saveLog()" id="save-btn" style="display:none">
+              💾 Save to History
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="clearAll()">
+              🔄 Reset Route
+            </button>
+          </div>
+          <div class="map-safety-strip">
+            <strong>Public safety:</strong> If you need assistance, use <b>Send SOS Alert</b>. GeoFare records the alert for authorized responders/MFRTA; it is not a replacement for emergency services.
+          </div>
+          <button class="btn sos-btn btn-sm" id="sos-map-btn" type="button">🆘 Send SOS Alert</button>
+        </div>
+      </div>
+    </div>
